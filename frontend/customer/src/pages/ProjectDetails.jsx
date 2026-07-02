@@ -111,7 +111,7 @@ export default function ProjectDetails() {
           </p>
 
           {/* Project Images list */}
-          {project.images && project.images.length > 0 && (
+          {Array.isArray(project?.images) && project.images.length > 0 && (
             <div className="flex flex-col gap-6 mt-6">
               <h3 className="text-xl font-serif text-charcoal dark:text-warm-white">Spatial Photographs</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

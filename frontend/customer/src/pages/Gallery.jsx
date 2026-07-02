@@ -64,11 +64,11 @@ export default function GalleryPage() {
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   // Derive unique categories from fetched data
-  const categories = galleryData
+  const categories = Array.isArray(galleryData)
     ? ['all', ...Array.from(new Set(galleryData.map((item) => item.category).filter(Boolean)))]
     : ['all'];
 
-  const items = galleryData ?? [];
+  const items = Array.isArray(galleryData) ? galleryData : [];
 
   const filteredItems =
     activeCategory === 'all'

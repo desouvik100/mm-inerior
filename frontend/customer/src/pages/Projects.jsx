@@ -78,7 +78,7 @@ export default function ProjectsListPage() {
         )}
 
         {/* Projects grid */}
-        {!loading && !error && projects && (
+        {!loading && !error && Array.isArray(projects) && (
           <>
             {projects.length === 0 ? (
               <p className="text-center text-stone-grey font-sans py-12">

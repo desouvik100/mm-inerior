@@ -67,14 +67,14 @@ export default function TestimonialsPage() {
         )}
 
         {/* Empty state */}
-        {!loading && !error && testimonials?.length === 0 && (
+        {!loading && !error && (!Array.isArray(testimonials) || testimonials.length === 0) && (
           <p className="text-center text-gray-500 dark:text-gray-400 py-12">
             No testimonials yet. Check back soon!
           </p>
         )}
 
         {/* Testimonials grid */}
-        {!loading && !error && testimonials?.length > 0 && (
+        {!loading && !error && Array.isArray(testimonials) && testimonials.length > 0 && (
           <ul
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 list-none p-0"
             aria-label="Customer testimonials"

@@ -11,7 +11,7 @@ export default function TestimonialsCarousel() {
   const { data, loading } = useTestimonials();
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const testimonials = (data || []).slice(0, 3);
+  const testimonials = (Array.isArray(data) ? data : []).slice(0, 3);
   const count = testimonials.length;
 
   const prev = useCallback(() => {

@@ -8,7 +8,7 @@ import { Sparkles } from '../Icons';
 export default function RecentProjects() {
   const { data, loading, error } = useProjects();
 
-  const recentProjects = (data || []).slice(0, 3);
+  const recentProjects = (Array.isArray(data) ? data : []).slice(0, 3);
 
   const containerVariants = {
     hidden: {},

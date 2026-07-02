@@ -56,7 +56,7 @@ export default function Services() {
           {loading ? (
             <SkeletonLoader variant="card" count={6} />
           ) : (
-            services?.map((service, idx) => (
+            (Array.isArray(services) ? services : []).map((service, idx) => (
               <motion.div
                 key={service._id}
                 initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export default function Services() {
         </div>
 
         {/* Empty state */}
-        {!loading && !error && services?.length === 0 && (
+        {!loading && !error && (!Array.isArray(services) || services.length === 0) && (
           <p className="text-center text-gray-500 dark:text-gray-400 mt-16">
             No services available at the moment. Check back soon.
           </p>

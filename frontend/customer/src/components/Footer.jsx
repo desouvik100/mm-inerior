@@ -219,10 +219,10 @@ export default function Footer() {
           <path d="M379,278 L379,272 L383,272 L383,278 Z" />
           <circle cx="381" cy="276" r="4.5" />
           {/* Chair Left */}
-          <path d="M330,320 L335,285 L347,285 L347,320 M333,285 L347,285 strokeWidth=1.5 M330,302 L342,302" />
+          <path d="M330,320 L335,285 L347,285 L347,320 M333,285 L347,285 M330,302 L342,302" strokeWidth={1.5} />
           <path d="M335,285 C335,268 347,268 347,285" />
           {/* Chair Right */}
-          <path d="M427,320 L422,285 L410,285 L410,320 M424,285 L410,285 strokeWidth=1.5 M427,302 L415,302" />
+          <path d="M427,320 L422,285 L410,285 L410,320 M424,285 L410,285 M427,302 L415,302" strokeWidth={1.5} />
           <path d="M422,285 C422,268 410,268 410,285" />
           
           {/* 5. Modular Kitchen & Lights (x = 450 to 600) */}

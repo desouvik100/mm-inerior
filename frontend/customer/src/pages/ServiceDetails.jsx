@@ -58,7 +58,7 @@ function ServiceInquiryForm({ slug }) {
         // Surface server-side validation message if available
         const serverMsg =
           err?.response?.data?.message ||
-          err?.response?.data?.errors?.map((e) => e.msg).join(', ') ||
+          (Array.isArray(err?.response?.data?.errors) ? err.response.data.errors.map((e) => e.msg).join(', ') : '') ||
           'Please check your inputs and try again.';
         setSubmitError(serverMsg);
       } else {
@@ -392,7 +392,7 @@ export default function ServiceDetailPage() {
           </section>
 
           {/* ── 3. Image Gallery ────────────────────────────────────────── */}
-          {service.images && service.images.length > 0 && (
+          {Array.isArray(service?.images) && service.images.length > 0 && (
             <section aria-labelledby="service-gallery-heading">
               <h2
                 id="service-gallery-heading"
@@ -476,7 +476,7 @@ export default function ServiceDetailPage() {
           )}
 
           {/* ── 6. Benefits List ────────────────────────────────────────── */}
-          {service.benefits && service.benefits.length > 0 && (
+          {Array.isArray(service?.benefits) && service.benefits.length > 0 && (
             <section aria-labelledby="service-benefits-heading">
               <h2
                 id="service-benefits-heading"

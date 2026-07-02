@@ -30,7 +30,7 @@ export default function HeroSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const slides =
-    settings?.heroSlides && settings.heroSlides.length >= 1
+    Array.isArray(settings?.heroSlides) && settings.heroSlides.length >= 1
       ? settings.heroSlides
       : FALLBACK_SLIDES;
 

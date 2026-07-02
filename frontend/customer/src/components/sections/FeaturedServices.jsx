@@ -8,7 +8,7 @@ import { Sparkles } from '../Icons';
 export default function FeaturedServices() {
   const { data, loading } = useServices();
 
-  const services = (data || []).slice(0, 6);
+  const services = (Array.isArray(data) ? data : []).slice(0, 6);
 
   const containerVariants = {
     hidden: {},
