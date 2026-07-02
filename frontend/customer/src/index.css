@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-[#FDFBF7] text-[#1F1F1F] dark:bg-[#0A0A0A] dark:text-[#FDFBF7] font-sans antialiased overflow-x-hidden selection:bg-[#D4AF37] selection:text-[#0A0A0A] transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-wide text-[#1F1F1F] dark:text-[#FDFBF7];
+  }
+}
+
+/* Custom Design System Utilities */
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/45 dark:bg-[#121212]/40 backdrop-blur-lg border border-gray-200/50 dark:border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.06)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4)];
+  }
+  
+  .glass-panel-light {
+    @apply bg-white/70 dark:bg-[#0A0A0A]/60 backdrop-blur-xl border border-gray-200/40 dark:border-white/5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.3)];
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #A4863D 0%, #D4AF37 50%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dark .text-gold-gradient {
+    background: linear-gradient(135deg, #FDFBF7 0%, #D4AF37 50%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-muted {
+    @apply text-[#8E8D8A] dark:text-[#8E8D8A]/85;
+  }
+
+  .gold-border-hover {
+    @apply border border-gray-200 dark:border-[#FDFBF7]/10 hover:border-[#D4AF37]/40 dark:hover:border-[#D4AF37]/40 transition-all duration-500;
+  }
+  
+  .gold-glow {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+  }
+
+  .gold-glow-hover {
+    @apply hover:shadow-[0_0_30px_rgba(212,175,55,0.25)] transition-all duration-500;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Custom Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Masonry Layout styling */
+.my-masonry-grid {
+  display: flex;
+  margin-left: -20px; /* gutter size offset */
+  width: auto;
+}
+.my-masonry-grid_column {
+  padding-left: 20px; /* gutter size */
+  background-clip: padding-box;
+}
+
+/* Style for Before/After Slider */
+.slider-handle {
+  width: 40px;
+  height: 40px;
+  background: #0A0A0A;
+  border: 2px solid #D4AF37;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}

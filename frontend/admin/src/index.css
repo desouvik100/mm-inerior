@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --font-serif: "Playfair Display", serif;
+    --font-sans: "Plus Jakarta Sans", sans-serif;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-[#FDFBF7] text-[#1F1F1F] dark:bg-[#0A0A0A] dark:text-[#FDFBF7] font-sans antialiased overflow-x-hidden selection:bg-[#D4AF37] selection:text-[#0A0A0A] transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-wide text-[#1F1F1F] dark:text-[#FDFBF7];
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass-sidebar {
+    @apply bg-white/70 dark:bg-[#121212]/60 backdrop-blur-md border-r border-gray-200/50 dark:border-white/10;
+  }
+  
+  .glass-card {
+    @apply bg-white/75 dark:bg-[#121212]/40 backdrop-blur-md border border-gray-200/55 dark:border-white/10 rounded-2xl shadow-sm dark:shadow-[0_8px_32px_rgba(0,0,0,0.3)] transition-all duration-300;
+  }
+  
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #A4863D 0%, #D4AF37 50%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .dark .text-gold-gradient {
+    background: linear-gradient(135deg, #FDFBF7 0%, #D4AF37 50%, #C5A880 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
