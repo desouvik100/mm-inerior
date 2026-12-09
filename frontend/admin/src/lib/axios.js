@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import axios from 'axios';
 
 /**
@@ -20,30 +21,38 @@ const axiosInstance = axios.create({
  * /login so the user can re-authenticate.
  */
 export function AxiosInterceptor({ children }) {
-  // Request interceptor – attach the Bearer token
-  axiosInstance.interceptors.request.use(
-    (config) => {
-      const token = localStorage.getItem('token');
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-      }
-      return config;
-    },
-    (error) => Promise.reject(error)
-  );
+  useEffect(() => {
+    // Request interceptor – attach the Bearer token
+    const reqId = axiosInstance.interceptors.request.use(
+      (config) => {
+        const token = localStorage.getItem('token');
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      (error) => Promise.reject(error)
+    );
 
-  // Response interceptor – redirect to /login on 401
-  axiosInstance.interceptors.response.use(
-    (response) => response,
-    (error) => {
-      if (error.response?.status === 401) {
-        localStorage.removeItem('token');
-        localStorage.removeItem('adminData');
-        window.location.href = '/login';
+    // Response interceptor – redirect to /login on 401 (except during login itself)
+    const resId = axiosInstance.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        const isLoginRequest = error.config?.url?.includes('/auth/login');
+        if (error.response?.status === 401 && !isLoginRequest && window.location.pathname !== '/login') {
+          localStorage.removeItem('token');
+          localStorage.removeItem('adminData');
+          window.location.href = '/login';
+        }
+        return Promise.reject(error);
       }
-      return Promise.reject(error);
-    }
-  );
+    );
+
+    return () => {
+      axiosInstance.interceptors.request.eject(reqId);
+      axiosInstance.interceptors.response.eject(resId);
+    };
+  }, []);
 
   return children;
 }
